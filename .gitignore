@@ -1,0 +1,12 @@
+# 편집기 / OS 설정 파일 (개인 환경 파일이라 올릴 필요 없음)
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Claude 로컬 설정 (개인 설정이므로 제외)
+.claude/settings.local.json
+
+# 비밀정보 파일 (service_role key, 비밀번호 등은 절대 커밋하지 않음)
+.env
+.env.*
+*.secret

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나만의 실버주얼리 만들기 클래스</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --ink: #2b2620;
+      --muted: #6f6656;
+      --line: #e7e0d6;
+      --accent: #a88b5b;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    main { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+    /* 상단: 히어로 */
+    header {
+      text-align: center;
+      padding: 72px 20px 60px;
+      background: linear-gradient(180deg, #f3ece1 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    header h1 {
+      font-size: 2rem;
+      line-height: 1.3;
+      margin: 0 auto 14px;
+      max-width: 640px;
+      letter-spacing: -0.5px;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    header a {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 14px 30px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* 중간: 소개 카드 3개 */
+    section[aria-label="서비스 소개"] {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding: 56px 0;
+    }
+    section[aria-label="서비스 소개"] article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px 22px;
+    }
+    section[aria-label="서비스 소개"] h2 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      margin: 0;
+    }
+    section[aria-label="서비스 소개"] h3 { font-size: 1.15rem; margin: 8px 0 6px; }
+    section[aria-label="서비스 소개"] p { margin: 0; color: var(--muted); }
+
+    /* 하단: 예약 문의 폼 */
+    #reserve { padding: 12px 0 72px; }
+    #reserve > h2 { text-align: center; font-size: 1.5rem; margin: 0 0 6px; }
+    #reserve > p { text-align: center; color: var(--muted); margin: 0 auto 32px; max-width: 520px; }
+
+    form {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px 24px;
+    }
+    form div { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    input, textarea {
+      width: 100%;
+      /* 16px 이상: iOS Safari에서 입력 시 자동 확대 방지 */
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      /* 넉넉한 터치 높이 확보 */
+      padding: 13px 14px;
+      min-height: 48px;
+    }
+    input:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: transparent;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+
+    button[type="submit"] {
+      width: 100%;
+      min-height: 52px;
+      padding: 15px;
+      /* 브랜드 메인 컬러로 강조 (따뜻한 골드) */
+      background: #b5762a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button[type="submit"]:hover { filter: brightness(0.96); }
+    button[type="submit"]:active { filter: brightness(0.9); }
+
+    /* 검증 결과 / 접수 완료 메시지 */
+    #msg {
+      margin: 16px 0 0;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      min-height: 1.3em;
+    }
+    #msg.error { color: #c0392b; }
+    #msg.success { color: #2e7d32; }
+
+    input.invalid, textarea.invalid {
+      border-color: #c0392b;
+      outline-color: #c0392b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--line);
+    }
+    footer p { margin: 0; }
+
+    /* 모바일: 카드 1열, 여백·폰트 조정, 폼을 넓게 */
+    @media (max-width: 680px) {
+      header { padding: 56px 18px 48px; }
+      header h1 { font-size: 1.55rem; }
+      header p { font-size: 1rem; }
+
+      section[aria-label="서비스 소개"] {
+        grid-template-columns: 1fr;
+        padding: 40px 0;
+      }
+
+      #reserve { padding: 8px 0 56px; }
+      form {
+        padding: 22px 18px;
+        border-radius: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단: 히어로 영역 (대표 문구 + 한 줄 소개) -->
+  <header>
+    <h1>손끝에서 완성하는, 세상에 하나뿐인 은반지</h1>
+    <p>주말 하루, 나만의 실버주얼리를 직접 만들어 보세요. 예약 문의를 남겨 주시면 확인 후 연락드립니다.</p>
+    <a href="#reserve">예약 문의하기</a>
+  </header>
+
+  <main>
+    <!-- 중간: 소개 카드 3개 (무엇을 / 얼마에 / 어디서) -->
+    <section aria-label="서비스 소개">
+      <article>
+        <h2>무엇을</h2>
+        <h3>나만의 실버주얼리 만들기</h3>
+        <p>은반지·펜던트를 처음부터 직접 만드는 주말 원데이 클래스입니다. 초보자도 환영합니다.</p>
+      </article>
+
+      <article>
+        <h2>얼마에</h2>
+        <h3>1인 65,000원</h3>
+        <p>재료비·도구·완성 주얼리 소장까지 모두 포함된 가격입니다. (약 2시간 소요)</p>
+      </article>
+
+      <article>
+        <h2>어디서</h2>
+        <h3>공방 위치</h3>
+        <p>서울 OO구 OO로 00, 2층 공방. 자세한 오시는 길은 예약 확정 시 안내드립니다.</p>
+      </article>
+    </section>
+
+    <!-- 하단: 예약 문의 폼 -->
+    <section id="reserve" aria-label="예약 문의">
+      <h2>예약 문의</h2>
+      <p>아래 내용을 남겨 주시면 순서대로 확인 후 연락드립니다.</p>
+
+      <form id="reserve-form">
+        <div>
+          <label for="name">이름 (필수)</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+
+        <div>
+          <label for="phone">연락처 (필수)</label>
+          <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" required />
+        </div>
+
+        <div>
+          <label for="date">희망 날짜 (필수)</label>
+          <input type="date" id="date" name="date" required />
+        </div>
+
+        <div>
+          <label for="note">요청사항</label>
+          <textarea id="note" name="note" placeholder="원하시는 주얼리 종류, 인원, 문의사항 등을 자유롭게 적어 주세요."></textarea>
+        </div>
+
+        <button type="submit">예약 문의 접수</button>
+
+        <!-- 검증 결과 / 접수 완료 메시지 표시 영역 -->
+        <p id="msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 나만의 실버주얼리 만들기 클래스</p>
+  </footer>
+
+  <!-- Supabase 자바스크립트 라이브러리 (CDN 방식으로 불러오기) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    // ====================================================================
+    // 🔑 Supabase 접속 설정 — 여기에 주소와 anon key를 넣습니다.
+    //   · SUPABASE_URL      : 프로젝트 주소
+    //   · SUPABASE_ANON_KEY : 공개(anon/publishable) 키 — 브라우저에 노출돼도 되는 키입니다.
+    //   ⚠️ service_role key(비공개 키)와 관리자 비밀번호는 절대 여기에 넣지 마세요.
+    // ====================================================================
+    var SUPABASE_URL = 'https://rfyczrdcpkvlzrnaoeye.supabase.co';
+    var SUPABASE_ANON_KEY = 'sb_publishable_xOcoPKbMpjTwe9xPPKORUQ_anz3qdoq';
+
+    // 위 설정으로 Supabase 클라이언트(접속 도구)를 하나 만듭니다.
+    var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    (function () {
+      var form = document.getElementById('reserve-form');
+      var msg = document.getElementById('msg');
+
+      // 필수 입력 항목 (요청사항은 선택이므로 제외)
+      var required = [
+        { id: 'name', label: '이름' },
+        { id: 'phone', label: '연락처' },
+        { id: 'date', label: '희망 날짜' }
+      ];
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault(); // 기본 새로고침 동작을 막고, 직접 DB로 전송합니다.
+
+        // 이전 상태 초기화
+        msg.className = '';
+        msg.textContent = '';
+
+        var empty = [];
+        required.forEach(function (f) {
+          var el = document.getElementById(f.id);
+          el.classList.remove('invalid');
+          if (el.value.trim() === '') {
+            empty.push(f);
+            el.classList.add('invalid');
+          }
+        });
+
+        // 빈 칸이 있으면 경고
+        if (empty.length > 0) {
+          msg.className = 'error';
+          msg.textContent = '다음 항목을 입력해 주세요: ' +
+            empty.map(function (f) { return f.label; }).join(', ');
+          document.getElementById(empty[0].id).focus(); // 첫 빈 칸으로 이동
+          return;
+        }
+
+        // 전송 중에는 버튼을 잠시 잠가 중복 접수를 막습니다.
+        var submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        msg.className = '';
+        msg.textContent = '접수 중입니다...';
+
+        // 폼 입력값을 테이블 컬럼에 맞춰 담습니다.
+        //   status는 넣지 않습니다 → DB 기본값('대기')이 자동으로 채워집니다.
+        var 예약내용 = {
+          name: document.getElementById('name').value.trim(),      // 이름
+          contact: document.getElementById('phone').value.trim(),  // 연락처
+          hope_date: document.getElementById('date').value,        // 희망 날짜
+          request: document.getElementById('note').value.trim()    // 요청사항
+        };
+
+        // reservations 테이블에 저장(insert)합니다.
+        var 결과 = await supabaseClient.from('reservations').insert(예약내용);
+
+        submitBtn.disabled = false; // 버튼 다시 활성화
+
+        // ⭐ 실패 여부(error)를 반드시 확인합니다.
+        if (결과.error) {
+          msg.className = 'error';
+          msg.textContent = '접수에 실패했습니다. 잠시 후 다시 시도해 주세요. (' + 결과.error.message + ')';
+          return;
+        }
+
+        // 성공: 완료 메시지 표시 후 폼 비우기
+        msg.className = 'success';
+        msg.textContent = '접수되었습니다. 확인 후 연락드리겠습니다.';
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
